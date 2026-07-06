@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🏆 Leaderboard – Programmer of The Month</title>
+  <meta name="description" content="Track the top programmers and compete for Programmer of the Month!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Stars background -->
+  <div class="stars-bg" id="starsBg"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-emoji">🚀</span>
+        <span class="logo-text">LeaderHub</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-add" id="openAddModal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="18" height="18"><path d="M12 5v14M5 12h14"/></svg>
+          Add Member
+        </button>
+        <button class="btn-settings" id="openSettings" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="confetti-container" id="confettiContainer"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>👑</span> Programmer of The Month
+      </div>
+      <h1 class="hero-title">
+        <span class="trophy-spin">🏆</span> Leaderboard
+      </h1>
+      <p class="hero-subtitle">Compete · Learn · Become the Best!</p>
+    </div>
+    <!-- Floating decorations -->
+    <div class="float-deco d1">⭐</div>
+    <div class="float-deco d2">✨</div>
+    <div class="float-deco d3">🌟</div>
+    <div class="float-deco d4">💫</div>
+    <div class="float-deco d5">⭐</div>
+    <div class="float-deco d6">🎉</div>
+  </section>
+
+  <!-- ===== PODIUM TOP 3 ===== -->
+  <section class="podium-section" id="podiumSection">
+    <div class="podium-wrapper" id="podiumWrapper"></div>
+  </section>
+
+  <!-- ===== LIST 4+ ===== -->
+  <section class="list-section" id="listSection">
+    <div class="list-container">
+      <div class="list-header-row">
+        <span class="lh-rank">Rank</span>
+        <span class="lh-user">User</span>
+        <span class="lh-pts">Points</span>
+        <span class="lh-act"></span>
+      </div>
+      <div class="list-body" id="listBody"></div>
+    </div>
+  </section>
+
+  <!-- ===== EMPTY STATE ===== -->
+  <div class="empty-state" id="emptyState">
+    <div class="empty-anim">🚀</div>
+    <h2>No members yet!</h2>
+    <p>Tap <strong>Add Member</strong> to get started 🎉</p>
+    <button class="btn-add-empty" id="openAddEmpty">+ Add First Member</button>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-icons">🤖 🏆 🚀 💻 ⭐</div>
+      <p>Keep coding · Keep learning · Keep growing!</p>
+      <p class="footer-sub">Top 3 earn the <strong>Programmer of The Month</strong> title 👑</p>
+    </div>
+  </footer>
+
+  <!-- ===== ADD MODAL ===== -->
+  <div class="modal-overlay" id="addModalOverlay">
+    <div class="modal add-modal">
+      <button class="modal-close" id="closeAddModal">✕</button>
+      <div class="modal-hero-icon">
+        <div class="add-icon-ring">➕</div>
+      </div>
+      <h2 class="modal-title">Add New Member</h2>
+      <form id="addForm" autocomplete="off">
+        <div class="form-group">
+          <label for="memberName">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Name
+          </label>
+          <input type="text" id="memberName" placeholder="e.g. Ahmed Mohamed" required maxlength="30" />
+        </div>
+        <div class="form-group">
+          <label for="memberPoints">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Points (XP)
+          </label>
+          <input type="number" id="memberPoints" placeholder="e.g. 1500" required min="0" max="99999" />
+        </div>
+        <div class="avatar-picker">
+          <label class="avatar-pick-label">Choose Avatar</label>
+          <div class="avatar-grid" id="avatarGrid"></div>
+        </div>
+        <button type="submit" class="btn-submit">
+          🚀 Add to Leaderboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== SETTINGS MODAL ===== -->
+  <div class="modal-overlay" id="settingsModalOverlay">
+    <div class="modal settings-modal">
+      <button class="modal-close" id="closeSettings">✕</button>
+      <div class="modal-hero-icon"><div class="settings-icon-ring">⚙️</div></div>
+      <h2 class="modal-title">Settings</h2>
+
+      <div class="settings-block danger-block">
+        <div class="settings-block-label">⚠️ Danger Zone</div>
+        <button class="btn-danger-full" id="clearAllBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+          Clear All Data
+        </button>
+      </div>
+
+      <div class="settings-block">
+        <div class="settings-block-label">👤 Remove a Member</div>
+        <div class="remove-list" id="removeList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONFIRM MODAL ===== -->
+  <div class="modal-overlay" id="confirmModalOverlay">
+    <div class="modal confirm-modal">
+      <div class="confirm-big-icon" id="confirmIcon">⚠️</div>
+      <h2 class="modal-title" id="confirmTitle">Are you sure?</h2>
+      <p class="confirm-msg" id="confirmMsg">This action cannot be undone.</p>
+      <div class="confirm-btns">
+        <button class="btn-cancel-modal" id="confirmCancel">Cancel</button>
+        <button class="btn-danger-confirm" id="confirmOk">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
